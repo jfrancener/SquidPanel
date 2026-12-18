@@ -14,7 +14,7 @@ class IntegrationAPITests(TestCase):
             key='integration_api_token',
             defaults={'value': self.token},
         )
-        self.group = ProxyGroup.objects.create(name='Escolas', slug='escolas', is_active=True)
+        self.group = ProxyGroup.objects.create(name='Escolas', is_active=True)
         self.port = ProxyPort.objects.create(
             group=self.group,
             port_number=9020,
