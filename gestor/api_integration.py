@@ -94,6 +94,7 @@ def _serialize_schedule(schedule, now=None):
         now = timezone.localtime(timezone.now())
 
     days_list = [d for d in (schedule.days_of_week or '').split(',') if d != '']
+    day_map = {'0': 'Seg', '1': 'Ter', '2': 'Qua', '3': 'Qui', '4': 'Sex', '5': 'Sáb', '6': 'Dom'}
     return {
         'id': schedule.id,
         'port_id': schedule.port_id,
@@ -103,7 +104,8 @@ def _serialize_schedule(schedule, now=None):
         'schedule_type': schedule.schedule_type,
         'specific_date': schedule.specific_date.strftime('%Y-%m-%d') if schedule.specific_date else '',
         'days_of_week': days_list,
-        'days_of_week_display': schedule.get_days_display_list() if hasattr(schedule, 'get_days_display_list') else days_list,
+        'days_of_week_display': [day_map[d] for d in days_list if d in day_map],
+        'days_display': schedule.days_display,
         'start_time': schedule.start_time.strftime('%H:%M'),
         'end_time': schedule.end_time.strftime('%H:%M'),
         'action': schedule.action,
